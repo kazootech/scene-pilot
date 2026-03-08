@@ -23,3 +23,11 @@ Open http://localhost:5173
 - Swap placeholder media with a CC-licensed clip
 - Load `OverlaySpec` from `/spec/examples/*.json`
 - Wire click actions to a stub side panel
+
+## Overlay Spec (v0)
+
+- Types: `spec/types.ts`
+- JSON Schema: `spec/overlay.schema.json`
+- Examples: `spec/examples/`
+
+The intent is: an AI generates the JSON spec, and the runtime renders it using a safe, curated primitive set.

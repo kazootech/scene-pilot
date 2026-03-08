@@ -1,0 +1,255 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://scenepilot.dev/spec/overlay.schema.json",
+  "title": "ScenePilot Overlay Spec",
+  "description": "AI-generated overlay specification rendered by a safe, curated primitive set.",
+  "type": "object",
+  "required": ["version", "media", "overlays"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string", "const": "0.1.0" },
+    "id": { "type": "string" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "media": {
+      "type": "object",
+      "required": ["width", "height"],
+      "additionalProperties": false,
+      "properties": {
+        "width": { "type": "integer", "minimum": 1 },
+        "height": { "type": "integer", "minimum": 1 },
+        "durationMs": { "type": "integer", "minimum": 1 },
+        "src": { "type": "string" }
+      }
+    },
+    "ui": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "density": { "type": "string", "enum": ["low", "medium", "high"] },
+        "theme": { "type": "string", "enum": ["light", "dark", "auto"] }
+      }
+    },
+    "overlays": {
+      "type": "array",
+      "minItems": 0,
+      "items": { "$ref": "#/$defs/overlayElement" }
+    }
+  },
+  "$defs": {
+    "normalizedNumber": { "type": "number", "minimum": 0, "maximum": 1 },
+    "point": {
+      "type": "object",
+      "required": ["x", "y"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "$ref": "#/$defs/normalizedNumber" },
+        "y": { "$ref": "#/$defs/normalizedNumber" }
+      }
+    },
+    "bbox": {
+      "type": "object",
+      "required": ["x", "y", "w", "h"],
+      "additionalProperties": false,
+      "properties": {
+        "x": { "$ref": "#/$defs/normalizedNumber" },
+        "y": { "$ref": "#/$defs/normalizedNumber" },
+        "w": { "$ref": "#/$defs/normalizedNumber" },
+        "h": { "$ref": "#/$defs/normalizedNumber" }
+      }
+    },
+    "anchor": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "point"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "point" },
+            "point": { "$ref": "#/$defs/point" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "bbox"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "bbox" },
+            "bbox": { "$ref": "#/$defs/bbox" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "polygon"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "polygon" },
+            "polygon": {
+              "type": "array",
+              "minItems": 3,
+              "items": { "$ref": "#/$defs/point" }
+            }
+          }
+        }
+      ]
+    },
+    "baseOverlay": {
+      "type": "object",
+      "required": ["id", "kind", "anchor"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "kind": { "type": "string" },
+        "anchor": { "$ref": "#/$defs/anchor" },
+        "z": { "type": "number" },
+        "trackId": { "type": "string" },
+        "tStartMs": { "type": "integer", "minimum": 0 },
+        "tEndMs": { "type": "integer", "minimum": 0 },
+        "style": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "color": { "type": "string" },
+            "backgroundColor": { "type": "string" },
+            "opacity": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "actions": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/action" }
+        }
+      }
+    },
+    "action": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "explain" },
+            "prompt": { "type": "string" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "zoom" },
+            "target": { "type": "string", "enum": ["anchor", "media"] },
+            "factor": { "type": "number", "minimum": 0.1, "maximum": 10 }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "overlayId"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "toggle" },
+            "overlayId": { "type": "string" },
+            "value": { "type": "boolean" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "url"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "openUrl" },
+            "url": { "type": "string", "format": "uri" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "name"],
+          "additionalProperties": false,
+          "properties": {
+            "type": { "const": "custom" },
+            "name": { "type": "string" },
+            "payload": { "type": "object" }
+          }
+        }
+      ]
+    },
+    "label": {
+      "allOf": [
+        { "$ref": "#/$defs/baseOverlay" },
+        {
+          "type": "object",
+          "required": ["text"],
+          "properties": {
+            "kind": { "const": "label" },
+            "text": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "callout": {
+      "allOf": [
+        { "$ref": "#/$defs/baseOverlay" },
+        {
+          "type": "object",
+          "required": ["text"],
+          "properties": {
+            "kind": { "const": "callout" },
+            "title": { "type": "string" },
+            "text": { "type": "string" },
+            "placement": { "type": "string", "enum": ["auto", "top", "right", "bottom", "left"] }
+          }
+        }
+      ]
+    },
+    "panel": {
+      "allOf": [
+        { "$ref": "#/$defs/baseOverlay" },
+        {
+          "type": "object",
+          "required": ["markdown"],
+          "properties": {
+            "kind": { "const": "panel" },
+            "title": { "type": "string" },
+            "markdown": { "type": "string" },
+            "dock": { "type": "string", "enum": ["left", "right", "bottom"] }
+          }
+        }
+      ]
+    },
+    "arrow": {
+      "allOf": [
+        { "$ref": "#/$defs/baseOverlay" },
+        {
+          "type": "object",
+          "required": ["from", "to"],
+          "properties": {
+            "kind": { "const": "arrow" },
+            "from": { "$ref": "#/$defs/point" },
+            "to": { "$ref": "#/$defs/point" },
+            "text": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "chip": {
+      "allOf": [
+        { "$ref": "#/$defs/baseOverlay" },
+        {
+          "type": "object",
+          "required": ["text"],
+          "properties": {
+            "kind": { "const": "chip" },
+            "text": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "overlayElement": {
+      "oneOf": [
+        { "$ref": "#/$defs/label" },
+        { "$ref": "#/$defs/callout" },
+        { "$ref": "#/$defs/panel" },
+        { "$ref": "#/$defs/arrow" },
+        { "$ref": "#/$defs/chip" }
+      ]
+    }
+  }
+}
