@@ -2,28 +2,62 @@
   "version": "0.1.0",
   "id": "example-coffee-shop-001",
   "generatedAt": "2026-03-08T13:00:00Z",
-  "media": { "width": 1920, "height": 1080, "durationMs": 12000 },
-  "ui": { "density": "medium", "theme": "auto" },
+  "media": {
+    "width": 1920,
+    "height": 1080,
+    "durationMs": 12000
+  },
+  "ui": {
+    "density": "medium",
+    "theme": "auto"
+  },
   "overlays": [
     {
       "id": "person-1-label",
       "kind": "label",
-      "anchor": { "type": "bbox", "bbox": { "x": 0.18, "y": 0.22, "w": 0.18, "h": 0.52 } },
+      "anchor": {
+        "type": "bbox",
+        "bbox": {
+          "x": 0.18,
+          "y": 0.22,
+          "w": 0.18,
+          "h": 0.52
+        }
+      },
       "trackId": "t_person_1",
       "text": "Speaker A",
-      "actions": [{ "type": "explain", "prompt": "Who is this person and what are they doing?" }]
+      "actions": [
+        {
+          "type": "explain",
+          "prompt": "Who is this person and what are they doing?"
+        }
+      ]
     },
     {
       "id": "cup-callout",
       "kind": "callout",
-      "anchor": { "type": "bbox", "bbox": { "x": 0.52, "y": 0.63, "w": 0.08, "h": 0.12 } },
+      "anchor": {
+        "type": "bbox",
+        "bbox": {
+          "x": 0.52,
+          "y": 0.63,
+          "w": 0.08,
+          "h": 0.12
+        }
+      },
       "text": "Reusable cup (likely).",
       "placement": "top"
     },
     {
       "id": "context-panel",
       "kind": "panel",
-      "anchor": { "type": "point", "point": { "x": 0.02, "y": 0.08 } },
+      "anchor": {
+        "type": "point",
+        "point": {
+          "x": 0.02,
+          "y": 0.08
+        }
+      },
       "dock": "right",
       "title": "Scene",
       "markdown": "Two people talk in a coffee shop. Focus: **who speaks**, **what objects matter**, and **why this moment is important**."

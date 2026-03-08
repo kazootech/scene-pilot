@@ -113,10 +113,7 @@
             "opacity": { "type": "number", "minimum": 0, "maximum": 1 }
           }
         },
-        "actions": {
-          "type": "array",
-          "items": { "$ref": "#/$defs/action" }
-        }
+        "actions": { "type": "array", "items": { "$ref": "#/$defs/action" } }
       }
     },
     "action": {
@@ -194,7 +191,10 @@
             "kind": { "const": "callout" },
             "title": { "type": "string" },
             "text": { "type": "string" },
-            "placement": { "type": "string", "enum": ["auto", "top", "right", "bottom", "left"] }
+            "placement": {
+              "type": "string",
+              "enum": ["auto", "top", "right", "bottom", "left"]
+            }
           }
         }
       ]

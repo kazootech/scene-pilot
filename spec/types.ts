@@ -6,7 +6,6 @@
  * - Runtime renders with a curated primitive set.
  * - Coordinates are normalized to the media frame (0..1) unless noted.
  */
-
 export type ScenePilotVersion = "0.1.0";
 
 export interface OverlaySpec {

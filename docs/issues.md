@@ -1,5 +1,4 @@
 # Initial Issue List (seed)
-
 Use these to populate GitHub issues when the remote is created.
 
 ## Spec / Validation
