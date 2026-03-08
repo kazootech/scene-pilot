@@ -1,0 +1,158 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #0b0f14;
+  color: #e6edf3;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px 64px;
+}
+
+header h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+}
+
+header p {
+  margin: 0 0 24px;
+  color: #8b9bb4;
+}
+
+.stage {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  background: #101826;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.media-placeholder {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 30%, rgba(99, 102, 241, 0.35), transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(14, 116, 144, 0.35), transparent 45%),
+    #0f172a;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-badge {
+  background: rgba(15, 23, 42, 0.8);
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  font-size: 14px;
+  color: #e2e8f0;
+}
+
+.overlay-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.overlay-box,
+.overlay-callout,
+.overlay-panel {
+  position: absolute;
+  pointer-events: auto;
+}
+
+.overlay-box {
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-start;
+}
+
+.overlay-label {
+  background: rgba(15, 23, 42, 0.85);
+  padding: 4px 8px;
+  border-radius: 6px;
+  margin: 6px;
+  font-size: 12px;
+}
+
+.overlay-callout {
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.overlay-callout-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: #38bdf8;
+  box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+}
+
+.overlay-callout-card {
+  background: rgba(15, 23, 42, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-width: 180px;
+}
+
+.overlay-callout-title {
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.overlay-callout-body {
+  font-size: 11px;
+  color: #cbd5f5;
+}
+
+.overlay-panel {
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.4);
+  border-radius: 14px;
+  padding: 12px 14px;
+  min-width: 200px;
+}
+
+.overlay-panel-title {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.overlay-panel-body {
+  font-size: 12px;
+  color: #cbd5f5;
+}
+
+.panel {
+  margin-top: 24px;
+  background: #0f172a;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+pre {
+  white-space: pre-wrap;
+  font-size: 12px;
+  color: #cbd5f5;
+}
+
+.action-chip {
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.2);
+  border: 1px solid rgba(99, 102, 241, 0.5);
+  display: inline-block;
+}
