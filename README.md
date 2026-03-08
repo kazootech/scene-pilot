@@ -13,15 +13,19 @@ Open http://localhost:5173
 
 ## What’s here
 
+- `spec/overlay.schema.json` — overlay JSON schema (v0)
+- `spec/types.ts` — TypeScript types for the overlay spec
+- `spec/examples/coffee-shop.json` — sample overlay spec
 - `src/OverlayLayer.tsx` — renders overlays from a single `OverlaySpec` JSON blob
-- `src/types.ts` — local types (mirrors overlay spec v0; will be replaced by `/spec`)
-- `src/sampleSpec.ts` — sample overlay JSON
-- `src/App.tsx` — demo shell
+- `src/App.tsx` — demo shell (loads sample spec + placeholder frame)
+
+## Spec location
+
+The renderer loads overlays from `spec/examples/coffee-shop.json`. Update that file (or add new examples) to change what renders.
 
 ## Next steps
 
 - Swap placeholder media with a CC-licensed clip
-- Load `OverlaySpec` from `/spec/examples/*.json`
 - Wire click actions to a stub side panel
 
 ## Overlay Spec (v0)

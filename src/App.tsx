@@ -1,13 +1,14 @@
 import { useMemo, useState } from 'react'
 import { OverlayLayer } from './OverlayLayer'
-import { sampleSpec } from './sampleSpec'
+import specJson from '../spec/examples/coffee-shop.json'
+import type { OverlaySpec } from '../spec/types'
 
 const MEDIA_WIDTH = 960
 const MEDIA_HEIGHT = 540
 
 const App = () => {
   const [lastAction, setLastAction] = useState<string>('')
-  const spec = useMemo(() => sampleSpec, [])
+  const spec = useMemo(() => specJson as OverlaySpec, [])
 
   return (
     <div className="app">
@@ -17,9 +18,11 @@ const App = () => {
       </header>
 
       <div className="stage" style={{ width: MEDIA_WIDTH, height: MEDIA_HEIGHT }}>
-        <div className="media-placeholder">
-          <div className="media-badge">Drop in a scene clip here</div>
-        </div>
+        <img
+          className="media-frame"
+          src="/sample-frame.svg"
+          alt="Sample scene placeholder"
+        />
         <OverlayLayer
           items={spec.overlays}
           width={MEDIA_WIDTH}

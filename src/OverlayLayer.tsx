@@ -1,26 +1,26 @@
-import type { OverlayItem } from './types'
+import type { OverlayElement } from '../spec/types'
 
 export type OverlayLayerProps = {
-  items: OverlayItem[]
+  items: OverlayElement[]
   width: number
   height: number
-  onAction?: (item: OverlayItem, actionType: string) => void
+  onAction?: (item: OverlayElement, actionType: string) => void
 }
 
-const anchorToStyle = (item: OverlayItem) => {
+const anchorToStyle = (item: OverlayElement) => {
   const a = item.anchor
-  if (a.kind === 'bbox') {
+  if (a.type === 'bbox') {
     return {
-      left: `${a.x * 100}%`,
-      top: `${a.y * 100}%`,
-      width: `${a.w * 100}%`,
-      height: `${a.h * 100}%`,
+      left: `${a.bbox.x * 100}%`,
+      top: `${a.bbox.y * 100}%`,
+      width: `${a.bbox.w * 100}%`,
+      height: `${a.bbox.h * 100}%`,
     }
   }
-  if (a.kind === 'point') {
+  if (a.type === 'point') {
     return {
-      left: `${a.x * 100}%`,
-      top: `${a.y * 100}%`,
+      left: `${a.point.x * 100}%`,
+      top: `${a.point.y * 100}%`,
       width: '0px',
       height: '0px',
     }
@@ -39,13 +39,13 @@ export const OverlayLayer = ({ items, width, height, onAction }: OverlayLayerPro
       {items.map((item) => {
         const style = anchorToStyle(item)
         const handleClick = () => {
-          const action = item.onClick?.[0]
+          const action = item.actions?.[0]
           if (action && onAction) {
             onAction(item, action.type)
           }
         }
 
-        if (item.type === 'label') {
+        if (item.kind === 'label') {
           return (
             <div key={item.id} className="overlay-box" style={style} onClick={handleClick}>
               <div className="overlay-label">{item.text}</div>
@@ -53,23 +53,23 @@ export const OverlayLayer = ({ items, width, height, onAction }: OverlayLayerPro
           )
         }
 
-        if (item.type === 'callout') {
+        if (item.kind === 'callout') {
           return (
             <div key={item.id} className="overlay-callout" style={style} onClick={handleClick}>
               <div className="overlay-callout-dot" />
               <div className="overlay-callout-card">
                 <div className="overlay-callout-title">{item.title}</div>
-                <div className="overlay-callout-body">{item.description}</div>
+                <div className="overlay-callout-body">{item.text}</div>
               </div>
             </div>
           )
         }
 
-        if (item.type === 'panel') {
+        if (item.kind === 'panel') {
           return (
             <div key={item.id} className="overlay-panel" style={style} onClick={handleClick}>
               <div className="overlay-panel-title">{item.title}</div>
-              <div className="overlay-panel-body">{item.description}</div>
+              <div className="overlay-panel-body">{item.markdown}</div>
             </div>
           )
         }
